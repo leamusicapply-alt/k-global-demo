@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-브랜드 글로벌 로컬라이징 데모 · K—GLOBAL STUDIO</title>
+<meta name="description" content="한국 K-뷰티·패션 브랜드의 카피를 독일어·영어·중국어로 다시 쓰고, 15초 세로형 숏폼까지 만드는 글로벌 로컬라이징 스튜디오. 브랜드별 실제 샘플을 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-브랜드 글로벌 로컬라이징 데모 · K—GLOBAL STUDIO">
+<meta property="og:description" content="번역이 아니라 그 시장에서 팔리는 말로. DE·EN·ZH 카피 + 포지셔닝 + 15초 숏폼 샘플.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D2F'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23FAF7F1' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G6L2NN3GH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1G6L2NN3GH');
+</script>
+<style>
+  :root{
+    --ink:#14120F; --ink2:#544D43; --ink3:#8A8175;
+    --cream:#FAF7F1; --paper:#FFFFFF;
+    --line:#E6DED1; --line2:#EFE9DE;
+    --green:#1F3D2F; --green-soft:#E4EDE6; --clay:#B4643C;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 18px;font-weight:600}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.88);backdrop-filter:saturate(1.4) blur(14px);
+       border-bottom:1px solid var(--line2)}
+  .nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+  .logo{font-family:var(--serif);font-size:18px;letter-spacing:.16em;text-decoration:none;font-weight:600;white-space:nowrap}
+  .logo span{font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;color:var(--ink3);margin-left:6px}
+  .nav nav{display:flex;gap:24px;margin-left:auto}
+  .nav nav a{font-size:14px;text-decoration:none;color:var(--ink2)}
+  .nav nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;
+       border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;
+       border:1px solid var(--green);transition:transform .15s ease,box-shadow .2s ease;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(31,61,47,.22)}
+  .btn.sm{height:38px;padding:0 16px;font-size:13.5px}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:#CFC5B4}
+  .btn.ghost:hover{box-shadow:0 8px 20px rgba(20,18,15,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 20px;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+         border-radius:999px;padding:7px 15px 7px 11px;font-size:13px;color:var(--ink2);box-shadow:0 1px 0 rgba(20,18,15,.03)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#3E8E63;box-shadow:0 0 0 3px rgba(62,142,99,.16);flex:none}
+  .badge b{color:var(--ink);font-weight:650}
+  .hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.24;letter-spacing:-.035em;margin:26px 0 0;font-weight:700;max-width:17em}
+  .hero h1 em{font-style:normal;color:var(--green);position:relative}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;background:var(--green-soft);z-index:-1;border-radius:2px}
+  .lede{font-size:17.5px;color:var(--ink2);max-width:36em;margin:22px 0 0}
+  .lede b{color:var(--ink);font-weight:650}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+  .hero-meta{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;padding:26px 0 0;margin:30px 0 0;
+             border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+  .hero-meta li{display:flex;align-items:center;gap:8px}
+  .hero-meta li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--clay);flex:none}
+
+  /* ---------- film ---------- */
+  .film{padding:64px 0 8px}
+  .film-grid{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center;
+             background:#fff;border:1px solid var(--line);border-radius:26px;padding:44px 46px}
+  .film h2{font-size:clamp(24px,3vw,32px);line-height:1.32;letter-spacing:-.03em;margin:0 0 14px}
+  .film p{color:var(--ink2);margin:0 0 22px;font-size:15.5px}
+  .film ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+  .film li{display:flex;gap:11px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+  .film li i{font-style:normal;color:var(--green);font-weight:700;flex:none}
+  .film-note{font-size:12.5px;color:var(--ink3);line-height:1.6;border-top:1px solid var(--line2);padding-top:18px;margin:0}
+  .player{position:relative;border-radius:22px;overflow:hidden;background:#0E0D0B;
+          box-shadow:0 24px 60px rgba(20,18,15,.20),0 2px 0 rgba(255,255,255,.4) inset;margin:0 auto;max-width:340px}
+  .player video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0E0D0B}
+  .player .tag{position:absolute;top:12px;left:12px;font-size:10.5px;letter-spacing:.1em;color:#fff;
+               background:rgba(14,13,11,.55);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px}
+  .dl{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink2);text-decoration:none;border-bottom:1px solid #CFC5B4;padding-bottom:2px}
+
+  /* ---------- brand switcher ---------- */
+  .switcher{padding:40px 0 0}
+  .switcher .wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .switcher .wrap::-webkit-scrollbar{display:none}
+  .chip{flex:none;text-decoration:none;font-size:13.5px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);
+        background:#fff;color:var(--ink2);transition:.15s}
+  .chip:hover{border-color:#CFC5B4;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ---------- section head ---------- */
+  .sec{padding:76px 0 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:30px}
+  .sec h2{font-size:clamp(25px,3.4vw,36px);line-height:1.3;letter-spacing:-.035em;margin:0;font-weight:700}
+  .sec .sub{color:var(--ink2);font-size:15px;margin:10px 0 0;max-width:44em}
+  .brandline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+  .brandline h2{margin:0}
+  .produ{font-size:14px;color:var(--ink3)}
+
+  /* ---------- copy table ---------- */
+  .copy{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+  .row{display:grid;grid-template-columns:76px 1fr 1fr 1fr 1fr;gap:0;border-top:1px solid var(--line2)}
+  .row:first-child{border-top:0}
+  .cell{padding:20px 20px;font-size:14.6px;line-height:1.62;border-left:1px solid var(--line2)}
+  .cell:first-child{border-left:0}
+  .row.head{background:#F5F1E9}
+  .row.head .cell{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700;padding:13px 20px}
+  .lang{font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:700;padding-top:22px;text-transform:uppercase}
+  .cell h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .kr{background:#FCFAF5;color:var(--ink2)}
+  .de{background:#F8F6F0}
+  .copy-foot{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;
+             padding:14px 20px;background:#F5F1E9;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink3)}
+
+  /* ---------- positioning + script ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 26px}
+  .panel h3{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+  .panel .hint{font-size:12.5px;color:var(--ink3);margin:0 0 20px}
+  .pos{display:grid;gap:18px}
+  .pos-item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .mkt{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--green);border:1px solid #CDDCD1;
+       background:var(--green-soft);border-radius:8px;text-align:center;padding:4px 0;font-weight:600}
+  .pos-item p{margin:0;font-size:14.2px;line-height:1.65;color:var(--ink2)}
+  .pos-item p b{color:var(--ink);font-weight:650}
+  .beats{display:grid;gap:0;margin-top:4px}
+  .beat{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:13px 0;border-top:1px dashed var(--line)}
+  .beat:first-child{border-top:0;padding-top:0}
+  .beat .t{font-family:var(--serif);font-size:12.5px;color:var(--clay);letter-spacing:.02em;padding-top:2px}
+  .beat p{margin:0;font-size:14px;line-height:1.55}
+  .beat .shot{color:var(--ink2)}
+  .beat .vo{color:var(--ink);margin-top:5px;font-weight:550}
+  .beat .vo span{font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:700;margin-right:6px}
+
+  /* ---------- brand grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px;
+        padding:26px 26px 22px;transition:.18s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(20,18,15,.07);border-color:#D8CDBB}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+  .card .nm{font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .card .nm small{display:block;font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--ink3);
+                  font-weight:400;margin-top:5px;text-transform:uppercase}
+  .card .ct{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-soft);
+            border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .card .pr{font-size:14px;color:var(--ink2);margin:0 0 14px;min-height:2.9em}
+  .card .en{font-family:var(--serif);font-style:italic;font-size:15.5px;color:var(--ink);margin:0;
+            padding-top:14px;border-top:1px solid var(--line2);line-height:1.5}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+  .step .n{font-family:var(--serif);font-size:30px;color:var(--clay);line-height:1;margin-bottom:14px}
+  .step h4{margin:0 0 6px;font-size:15.5px}
+  .step .d{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+  .step p{margin:0;font-size:14px;color:var(--ink2);line-height:1.62}
+  .deliver{margin-top:18px;background:var(--ink);color:#EFE9DE;border-radius:20px;padding:34px 34px 30px}
+  .deliver h4{margin:0 0 20px;font-size:15px;letter-spacing:.02em;color:#fff}
+  .deliver ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 34px}
+  .deliver li{font-size:14px;display:flex;gap:10px;line-height:1.55;color:#D9D2C6}
+  .deliver li::before{content:"—";color:#8FA895;flex:none}
+  .deliver .note{margin:22px 0 0;font-size:12.5px;color:#A79F92;border-top:1px solid #35302A;padding-top:16px}
+
+  /* ---------- final ---------- */
+  .final{margin:80px 0 0;padding:64px 0;border-top:1px solid var(--line)}
+  .final h2{font-size:clamp(26px,3.6vw,38px);line-height:1.3;letter-spacing:-.035em;margin:0 0 16px;max-width:22em}
+  .final p{color:var(--ink2);margin:0 0 28px;max-width:40em}
+  .final .mail{font-size:13.5px;color:var(--ink3);margin-top:18px}
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--ink3)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+  footer a{color:var(--ink3);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  @media(max-width:900px){
+    .nav nav{display:none}
+    .film-grid{grid-template-columns:1fr;gap:32px;padding:30px 24px;border-radius:22px}
+    .film .player{order:-1;max-width:300px}
+    .split{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .deliver ul{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .row.head{display:none}
+    .cell{border-left:0;border-top:1px solid var(--line2);padding:16px 18px}
+    .row .cell:first-child{border-top:0}
+    .cell::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+                  color:var(--ink3);margin-bottom:5px;font-weight:700}
+    .lang{display:none}
+    .hero{padding:48px 0 0}
+    .hero-meta{gap:8px 18px;font-size:12.5px}
+    .final{padding:48px 0}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./">K—GLOBAL <span>STUDIO</span></a>
+    <nav>
+      <a href="#film">샘플 영상</a>
+      <a href="#sample">카피 비교</a>
+      <a href="#process">진행 방식</a>
+    </nav>
+    <a class="btn sm cta" id="navCta" href="mailto:haewonlim.w@gmail.com" data-cta="nav">무료 맞춤 샘플</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="badge" id="heroBadge"><span class="dot"></span><b>K-브랜드 글로벌 로컬라이징 데모</b></p>
+      <h1 id="heroTitle">한국어로 잘 쓴 카피를,<br><em>그 시장에서 통하는</em> 카피로.</h1>
+      <p class="lede" id="heroLede">
+        번역이 아니라 다시 쓰는 일입니다. 성분과 브랜드의 결은 그대로 두고, 독일·미국·중국 소비자가
+        실제로 반응하는 <b>말·근거·순서</b>로 바꿉니다. 카피와 포지셔닝, 15초 세로형 숏폼까지 한 세트로.
+      </p>
+      <div class="cta-row">
+        <a class="btn cta" id="heroCta" href="mailto:haewonlim.w@gmail.com" data-cta="hero">무료 맞춤 샘플 받기</a>
+        <a class="btn ghost" href="#film">15초 샘플 영상 보기</a>
+      </div>
+      <ul class="hero-meta">
+        <li>납품 3–5일</li>
+        <li>DE · EN · ZH</li>
+        <li>원어민 감수 포함</li>
+        <li>15초 숏폼 스크립트 + 영상</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <section class="film" id="film">
+    <div class="wrap">
+      <div class="film-grid">
+        <div>
+          <p class="eyebrow">Sample output · 15s vertical</p>
+          <h2>실제로 만든 15초 샘플입니다.<br>재생해 보세요.</h2>
+          <p>한국 제품을 독일 시장용으로 다시 쓴 예시입니다. 독일어 보이스오버, 독일어 자막, 9:16 세로형,
+             사운드까지 포함해 15초로 완성했습니다.</p>
+          <ul>
+            <li><i>01</i><span>독일어 네이티브 톤 보이스오버 + 자막</span></li>
+            <li><i>02</i><span>성분 → 효능 → 사용 장면 → 구매 안내, 4비트 구조</span></li>
+            <li><i>03</i><span>같은 컷리스트로 EN · ZH 버전 즉시 제작</span></li>
+          </ul>
+          <a class="dl" href="assets/demo-short.mp4" download>MP4 내려받기 (1080×1920, 15초)</a>
+          <p class="film-note">이 영상은 로컬라이징 결과물의 형식을 보여주기 위한 데모입니다. 제품은 실제 브랜드 제품이 아닌
+            예시 비주얼이며, 계약 시 브랜드의 실제 제품·소재로 다시 촬영·편집합니다.</p>
+        </div>
+        <div class="player">
+          <span class="tag">DE · 15s</span>
+          <video id="demoVideo" controls playsinline preload="metadata"
+                 poster="assets/demo-short-poster.jpg" width="1080" height="1920">
+            <source src="assets/demo-short.mp4" type="video/mp4">
+            브라우저가 video를 지원하지 않습니다. <a href="assets/demo-short.mp4">MP4로 보기</a>
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND SWITCHER -->
+  <section class="switcher">
+    <div class="wrap" id="switcher"></div>
+  </section>
+
+  <!-- BRAND SAMPLE -->
+  <section class="sec" id="sample">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="brandline">
+            <h2 id="brandName">아노에틱 뷰티</h2>
+            <span class="produ" id="brandLatin">ANOETIC</span>
+          </div>
+          <p class="sub" id="brandProduct">Match PDRN Collagen Hydrogel Mask Pack</p>
+        </div>
+        <a class="btn ghost cta" id="sampleCta" href="mailto:haewonlim.w@gmail.com" data-cta="sample">이 브랜드로 샘플 요청</a>
+      </div>
+
+      <div class="copy" id="copyTable"></div>
+      <div class="copy-foot">
+        <span>원문은 브랜드의 실제 문구로, 번역문은 브랜드 톤 가이드에 맞춰 다시 씁니다.</span>
+        <span>KR 원문 · EN / DE / ZH 로컬 카피</span>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>시장별 포지셔닝</h3>
+          <p class="hint">같은 제품을 세 시장에서 서로 다른 이유로 삽니다.</p>
+          <div class="pos" id="positioning"></div>
+        </div>
+        <div class="panel">
+          <h3>15초 숏폼 스크립트</h3>
+          <p class="hint" id="scriptHint">컷 · 대사 · 자막까지 그대로 촬영에 넘길 수 있는 형태</p>
+          <div class="beats" id="beats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND GRID (default view) -->
+  <section class="sec" id="gridSection" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>브랜드별 샘플</h2>
+          <p class="sub">지금 작업 중인 5개 K-브랜드입니다. 카드를 누르면 그 브랜드 기준 샘플로 바뀝니다.</p>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>진행 방식</h2>
+          <p class="sub">브랜드 담당자가 해야 할 일은 첫 미팅과 최종 확인, 두 번입니다.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h4>브랜드 진단</h4>
+          <p class="d">1일</p>
+          <p>제품·타깃·기존 카피를 읽고, 목표 시장에서 같은 카테고리의 상위 브랜드 3곳이 어떤 말을 쓰는지 정리합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h4>로컬 카피</h4>
+          <p class="d">2일</p>
+          <p>시장별 헤드라인 3안과 상세 카피를 씁니다. 효능 표현은 근거가 필요한 것과 아닌 것을 구분해 표시합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h4>검수 · 납품</h4>
+          <p class="d">1–2일</p>
+          <p>원어민 감수를 거쳐 카피·숏폼 스크립트·컷리스트·용어집을 한 폴더로 정리해 넘깁니다.</p>
+        </div>
+      </div>
+      <div class="deliver">
+        <h4>한 브랜드 기준 납품물</h4>
+        <ul>
+          <li>시장별 헤드라인 3안 × 3개 언어</li>
+          <li>제품 상세 페이지 카피 (성분 표기 포함)</li>
+          <li>15초 세로형 숏폼 스크립트 + 컷리스트 + 자막</li>
+          <li>광고 문구 세트 (메타 · 구글 · 틱톡 규격별)</li>
+          <li>브랜드 용어집 20개 (번역 고정 표현)</li>
+          <li>수정 2회 포함</li>
+        </ul>
+        <p class="note">범위와 일정은 제품 수와 언어 수에 따라 조정합니다. 첫 미팅에서 견적을 확정합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2>이 브랜드로 만든 샘플을 무료로 보내드립니다.</h2>
+      <p>제품 페이지 링크 하나만 보내주시면, 독일어·영어·중국어 헤드라인 3안과 15초 숏폼 스크립트를
+         이 브랜드 기준으로 작성해 회신드립니다. 비용은 없습니다.</p>
+      <a class="btn cta" id="finalCta" href="mailto:haewonlim.w@gmail.com" data-cta="final">무료 맞춤 샘플 요청하기</a>
+      <p class="mail">또는 <a id="mailLink" href="mailto:haewonlim.w@gmail.com">haewonlim.w@gmail.com</a> 으로 바로 메일 주세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 K—GLOBAL STUDIO · Berlin / Seoul</span>
+    <span>K-뷰티 · K-패션 글로벌 로컬라이징 · <a href="mailto:haewonlim.w@gmail.com">haewonlim.w@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+const MAIL = "haewonlim.w@gmail.com";
+
+const BRANDS = {
+  anoetic: {
+    key:"anoetic", name:"아노에틱 뷰티", latin:"ANOETIC", cat:"K-뷰티",
+    product:"Match PDRN Collagen Hydrogel Mask Pack",
+    productKo:"매치 PDRN 콜라겐 하이드로겔 마스크 팩",
+    demoNote:true,
+    copy:[
+      {label:"제품명",
+       kr:"매치 PDRN 콜라겐 하이드로겔 마스크 팩",
+       en:"Match PDRN Collagen Hydrogel Mask Pack",
+       de:"Match PDRN Collagen Hydrogel Mask Pack",
+       zh:"Match PDRN 胶原水凝胶面膜"},
+      {label:"한 줄 카피",
+       kr:"매치 한 장으로 채우는 피부의 빈틈.",
+       en:"One sheet that fills in what your skin is missing.",
+       de:"Eine Maske, die deiner Haut gibt, was ihr fehlt.",
+       zh:"一片贴上去，补上肌肤缺的那一点。"},
+      {label:"상세 카피",
+       kr:"PDRN과 콜라겐을 담은 하이드로겔이 피부 온도에 맞춰 천천히 녹아듭니다. 15분 뒤, 결은 매끄럽고 속은 촉촉하게.",
+       en:"A hydrogel sheet carrying PDRN and collagen, melting slowly at skin temperature. Fifteen minutes later: a smoother surface, a calmer feel underneath.",
+       de:"Ein Hydrogel-Pflaster mit PDRN und Kollagen, das bei Hauttemperatur langsam aufschmilzt. Nach 15 Minuten: glattere Oberfläche, ruhigeres Hautgefühl.",
+       zh:"含 PDRN 与胶原蛋白的水凝胶，随肌肤温度慢慢融化。15 分钟后，表面平滑，底层水润。"}
+    ],
+    positioning:[
+      {m:"DE", t:"독일 소비자는 <b>‘수분’보다 ‘피부 장벽’</b>을 먼저 봅니다. 마스크팩을 ‘팩’이 아니라 <b>‘트리트먼트’</b>로 배치하고, 성분은 INCI 표기와 함께 제시합니다."},
+      {m:"US", t:"미국은 결과 중심입니다. <b>‘15분’이라는 시간 약속</b>과 사용 전후 루틴을 전면에 두고, 문장을 더 짧게 끊습니다."},
+      {m:"CN", t:"중국은 <b>‘修护(수복)’와 ‘急救(응급)’</b> 키워드가 강합니다. 面膜 카테고리 관성에 맞춰 ‘急救面膜’ 프레임을 씁니다."}
+    ],
+    script:[
+      {t:"0–3s", shot:"하이드로겔이 손끝에서 늘어나는 클로즈업", vo:"Vegane Hydrogel-Maske mit PDRN, direkt aus Seoul."},
+      {t:"3–7s", shot:"얼굴에 올리는 장면, 화면 한쪽에 15:00 타이머", vo:"In fünfzehn Minuten: prall, ruhig, strahlend."},
+      {t:"7–11s", shot:"성분 컷 — 김, 페트리디시 위의 세럼 텍스처", vo:"Kühlend, ohne Tierversuche."},
+      {t:"11–15s", shot:"제품 엔드카드 · 로고 · 구매 안내", vo:"Jetzt auch in Deutschland."}
+    ]
+  },
+
+  haruhuga: {
+    key:"haruhuga", name:"하루휴가", latin:"HARU HUGA", cat:"K-뷰티",
+    product:"글레이징 테크닉 세럼 (완도 김 PDRN)",
+    productKo:"글레이징 테크닉 세럼 (완도 김 PDRN)",
+    demoNote:true,
+    copy:[
+      {label:"제품명",
+       kr:"하루휴가 글레이징 테크닉 세럼 (완도 김 PDRN)",
+       en:"HARU HUGA Glazing Technique Serum (Wando Seaweed PDRN)",
+       de:"HARU HUGA Glazing Technique Serum (PDRN aus Wando-Algen)",
+       zh:"HARU HUGA 玻璃光泽技法精华（莞岛海苔 PDRN）"},
+      {label:"한 줄 카피",
+       kr:"바르는 하루휴가, 피부에 하루의 여백을.",
+       en:"A day off, in three drops.",
+       de:"Ein Tag Pause, in drei Tropfen.",
+       zh:"三滴，给肌肤放一天假。"},
+      {label:"상세 카피",
+       kr:"완도 김에서 얻은 PDRN과 글레이징 테크닉. 세 방울이 피부 위에 얇은 유리막처럼 정돈됩니다. 다음 단계는 필요 없습니다.",
+       en:"PDRN from Wando seaweed, built into a glazing technique. Three drops settle into a thin, glass-like film — and there is no step after this one.",
+       de:"PDRN aus Wando-Tang, in eine Glazing-Technik gebracht. Drei Tropfen legen sich wie ein dünner Glasfilm auf die Haut. Danach kommt kein Schritt mehr.",
+       zh:"取自莞岛海苔的 PDRN，配合玻璃光泽技法。三滴在肌肤表面形成一层薄薄的玻璃膜，之后的步骤都可以省掉。"}
+    ],
+    positioning:[
+      {m:"DE", t:"‘휴가’라는 서사는 독일어 <b>‘Auszeit’</b>로 옮길 때 정서가 정확히 붙습니다. 원산지는 완도 지명을 그대로 남겨 스토리로 씁니다."},
+      {m:"US", t:"‘Glazing’은 <b>‘glazed skin’</b> 검색어와 직결됩니다. 트렌드 단어를 제목에 그대로 두고, 성분은 두 번째 문장으로 내립니다."},
+      {m:"CN", t:"<b>‘玻璃肌(유리 피부)’</b> 키워드와 바로 연결됩니다. 精华 카테고리 안에서 ‘水光’과 구분해 사용합니다."}
+    ],
+    script:[
+      {t:"0–3s", shot:"세럼 병, 손등 위로 세 방울이 떨어지는 슬로모션", vo:"Drei Tropfen, ein Tag Pause."},
+      {t:"3–7s", shot:"얼굴에 얇게 펴 바르는 클로즈업, 빛 반사", vo:"Ein dünner Glasfilm, der bleibt."},
+      {t:"7–11s", shot:"완도 김과 유리 접시 위 텍스처 컷", vo:"PDRN aus Wando-Tang."},
+      {t:"11–15s", shot:"엔드카드 — HARU HUGA, Auszeit für die Haut", vo:"Deine Auszeit beginnt heute."}
+    ]
+  },
+
+  ondo: {
+    key:"ondo", name:"온도", latin:"ONDO", cat:"K-뷰티",
+    product:"스킨 클로토 비건 앰플",
+    productKo:"스킨 클로토 비건 앰플",
+    demoNote:true,
+    copy:[
+      {label:"제품명",
+       kr:"온도 스킨 클로토 비건 앰플",
+       en:"ONDO Skin Clotho Vegan Ampoule",
+       de:"ONDO Skin Clotho Vegane Ampulle",
+       zh:"ONDO 肌肤温度 纯素安瓶"},
+      {label:"한 줄 카피",
+       kr:"피부 온도에 맞춰, 필요한 만큼만.",
+       en:"Your skin sets the temperature. We follow.",
+       de:"Deine Haut gibt die Temperatur vor.",
+       zh:"温度由肌肤决定。"},
+      {label:"상세 카피",
+       kr:"피부의 온도와 리듬에 맞춰 흡수를 조절하는 비건 앰플. 겉은 가볍게, 속은 충분하게.",
+       en:"A vegan ampoule that reads skin temperature and gives exactly what is needed. Light on the surface, full underneath.",
+       de:"Eine vegane Ampulle, die sich nach der Hauttemperatur richtet. Leicht auf der Oberfläche, satt darunter.",
+       zh:"纯素安瓶，依肌肤温度调节吸收。表层轻盈，底层饱满。"}
+    ],
+    positioning:[
+      {m:"DE", t:"‘온도’를 <b>‘Temperatur’</b>로 직역하면 차갑습니다. <b>‘Hautklima(피부 기후)’</b>로 옮기면 독일의 피부 장벽 담론과 맞물립니다."},
+      {m:"US", t:"브랜드명은 그대로 ONDO. <b>‘skin climate’</b> 개념을 짧은 교육형 카피로 풀어 설명합니다."},
+      {m:"CN", t:"<b>‘恒温’보다 ‘稳定(안정)’</b> 프레임이 잘 먹힙니다. 계절 전환기 민감 피부 맥락으로 배치합니다."}
+    ],
+    script:[
+      {t:"0–3s", shot:"앰플을 손바닥에 덜어 온기를 보여주는 클로즈업", vo:"Deine Haut gibt die Temperatur vor."},
+      {t:"3–7s", shot:"얼굴에 흡수되는 장면, 매크로 텍스처", vo:"Leicht auf der Oberfläche, satt darunter."},
+      {t:"7–11s", shot:"성분·제형 컷, 무채색 배경", vo:"Vegan, ohne Alkohol, ohne Duftstoffe."},
+      {t:"11–15s", shot:"엔드카드 — ONDO, Hautklima", vo:"ONDO. Dein Hautklima."}
+    ]
+  },
+
+  orlic: {
+    key:"orlic", name:"올릭", latin:"ORLIC", cat:"K-뷰티",
+    product:"솔리드 프레시 버블 토너",
+    productKo:"솔리드 프레시 버블 토너",
+    demoNote:true,
+    copy:[
+      {label:"제품명",
+       kr:"올릭 솔리드 프레시 버블 토너",
+       en:"ORLIC Solid Fresh Bubble Toner",
+       de:"ORLIC Solid Fresh Bubble Toner",
+       zh:"ORLIC 固体鲜活泡泡爽肤水"},
+      {label:"한 줄 카피",
+       kr:"고체로 도착해서, 거품으로 깨어납니다.",
+       en:"Arrives solid. Wakes up as bubbles.",
+       de:"Kommt fest an. Erwacht als Schaum.",
+       zh:"以固体抵达，以泡沫苏醒。"},
+      {label:"상세 카피",
+       kr:"물을 만나 부풀어 오르는 고체 토너. 병에 담긴 물을 덜어내고, 쓰는 순간에만 활성화됩니다.",
+       en:"A solid toner that blooms when it meets water. Less water in the bottle — freshness only at the moment you use it.",
+       de:"Ein fester Toner, der mit Wasser aufblüht. Weniger Wasser in der Flasche, Frische erst im Moment der Anwendung.",
+       zh:"遇水膨起的固体爽肤水。瓶里少一点水，鲜活只在使用的那一刻。"}
+    ],
+    positioning:[
+      {m:"DE", t:"독일은 리필과 포장 절감이 이미 구매 기준입니다. <b>‘고체 = 물을 운반하지 않는다’</b>는 논리를 첫 문장에 둡니다."},
+      {m:"US", t:"SNS에서는 <b>거품 비주얼</b>이 먼저 팔립니다. 첫 1초를 거품 클로즈업으로 시작합니다."},
+      {m:"CN", t:"<b>‘固体 + 泡泡’</b> 조합은 爽肤水 카테고리에서 검색 신규성이 있습니다. 짧은 문장으로 끊어 씁니다."}
+    ],
+    script:[
+      {t:"0–3s", shot:"고체 토너가 물을 만나 부풀어 오르는 매크로", vo:"Kommt fest an. Erwacht als Schaum."},
+      {t:"3–7s", shot:"거품을 손에 덜어 얼굴에 올리는 장면", vo:"Weniger Wasser, mehr Frische."},
+      {t:"7–11s", shot:"병과 리필 구성 컷", vo:"Eine Flasche, die bleibt."},
+      {t:"11–15s", shot:"엔드카드 — ORLIC, Solid Fresh", vo:"ORLIC. Solid Fresh."}
+    ]
+  },
+
+  danha: {
+    key:"danha", name:"단하", latin:"DANHA", cat:"K-패션",
+    product:"K-전통 업사이클링 패션",
+    productKo:"K-전통 업사이클링 패션",
+    demoNote:false,
+    copy:[
+      {label:"제품명",
+       kr:"단하 업사이클 한복 라인",
+       en:"DANHA Upcycled Hanbok Line",
+       de:"DANHA Upcycled Hanbok Linie",
+       zh:"DANHA 韩服升级再造系列"},
+      {label:"한 줄 카피",
+       kr:"버려지던 옷의 결을, 오늘의 실루엣으로.",
+       en:"Old cloth, cut into today.",
+       de:"Alter Stoff, neu geschnitten.",
+       zh:"旧布的纹理，今天的廓形。"},
+      {label:"상세 카피",
+       kr:"한복 자투리와 오래된 직물을 다시 재단해 만든 재킷. 한 벌마다 원단의 이력이 다릅니다.",
+       en:"Jackets re-cut from hanbok offcuts and vintage textiles. No two pieces carry the same history.",
+       de:"Jacken, neu zugeschnitten aus Hanbok-Resten und Vintage-Stoffen. Kein Stück trägt dieselbe Geschichte.",
+       zh:"以韩服余料与旧织物重新剪裁的外套。每一件面料的来历都不一样。"}
+    ],
+    positioning:[
+      {m:"DE", t:"독일 패션은 <b>수선·업사이클·소재 이력</b>을 실제 구매 기준으로 봅니다. 감성 카피보다 소재와 수선 가능성을 먼저 씁니다."},
+      {m:"US", t:"<b>‘one-of-one’</b> 희소성이 핵심입니다. 드롭 형식과 사이즈 1점 안내를 함께 둡니다."},
+      {m:"CN", t:"<b>‘古着改造’과 ‘韩系’</b>의 교차가 통합니다. 小红书 문법의 짧은 문장으로 씁니다."}
+    ],
+    script:[
+      {t:"0–3s", shot:"한복 자투리 더미 위로 가위가 들어오는 컷", vo:"Alter Stoff, neu geschnitten."},
+      {t:"3–7s", shot:"재단 → 봉제 → 완성 재킷으로 이어지는 3컷", vo:"Aus Hanbok-Resten wird ein Unikat."},
+      {t:"7–11s", shot:"착장 컷, 천천히 걷는 실루엣", vo:"Kein Stück trägt dieselbe Geschichte."},
+      {t:"11–15s", shot:"엔드카드 — DANHA, One of one", vo:"DANHA. Ein Stück, ein Mal."}
+    ]
+  }
+};
+
+const ORDER = ["anoetic","haruhuga","ondo","orlic","danha"];
+
+/* ---------- resolve brand from ?b= ---------- */
+const params = new URLSearchParams(location.search);
+const requested = (params.get("b") || "").toLowerCase().trim();
+const key = BRANDS[requested] ? requested : null;
+const b = key ? BRANDS[key] : null;
+const brandKey = key || "default";
+
+/* ---------- hero personalisation ---------- */
+const heroBadge = document.getElementById("heroBadge");
+const heroTitle = document.getElementById("heroTitle");
+const heroLede = document.getElementById("heroLede");
+
+if (b) {
+  heroBadge.innerHTML = '<span class="dot"></span><b>' + b.name + '</b> · ' + b.latin +
+    ' <span style="color:#8A8175">× K—GLOBAL STUDIO</span>';
+  heroTitle.innerHTML = b.name + '의 카피를,<br><em>' +
+    (b.cat === "K-패션" ? "독일·미국에서 통하는" : "그 시장에서 통하는") + '</em> 말로 다시 썼습니다.';
+  heroLede.innerHTML = '제품 한 줄 소개부터 상세 카피, 15초 세로형 숏폼까지 <b>' + b.product +
+    '</b> 기준으로 만든 샘플입니다. 아래에서 독일어·영어·중국어 카피를 나란히 비교해 보세요.';
+  document.title = b.name + ' × K—GLOBAL STUDIO · 글로벌 로컬라이징 샘플';
+}
+
+/* ---------- copy table ---------- */
+if (b) {
+  const t = document.getElementById("copyTable");
+  let html = '<div class="row head"><div class="cell">구분</div><div class="cell">KR · 원문</div>' +
+             '<div class="cell">EN</div><div class="cell">DE</div><div class="cell">ZH</div></div>';
+  b.copy.forEach(function (item) {
+    html += '<div class="row">' +
+      '<div class="lang">' + item.label + '</div>' +
+      '<div class="cell kr" data-l="KR · 원문">' + item.kr + '</div>' +
+      '<div class="cell" data-l="EN">' + item.en + '</div>' +
+      '<div class="cell de" data-l="DE">' + item.de + '</div>' +
+      '<div class="cell" data-l="ZH">' + item.zh + '</div>' +
+    '</div>';
+  });
+  t.innerHTML = html;
+
+  document.getElementById("brandName").textContent = b.name;
+  document.getElementById("brandLatin").textContent = b.latin + " · " + b.cat;
+  document.getElementById("brandProduct").textContent = b.product;
+
+  document.getElementById("positioning").innerHTML = b.positioning.map(function (p) {
+    return '<div class="pos-item"><div class="mkt">' + p.m + '</div><p>' + p.t + '</p></div>';
+  }).join("");
+
+  document.getElementById("beats").innerHTML = b.script.map(function (s) {
+    return '<div class="beat"><div class="t">' + s.t + '</div><div>' +
+           '<p class="shot">' + s.shot + '</p>' +
+           '<p class="vo"><span>VO</span>' + s.vo + '</p></div></div>';
+  }).join("");
+
+  document.getElementById("scriptHint").textContent = b.cat === "K-패션"
+    ? "위 15초 영상은 뷰티 기준 샘플입니다. 패션은 무드필름 컷으로 다시 구성합니다."
+    : "위 15초 영상과 동일한 4비트 구조입니다.";
+
+  /* mailto with brand-specific subject */
+  const subj = encodeURIComponent(b.name + " (" + b.latin + ") × K—GLOBAL — 무료 맞춤 샘플 요청");
+  const body = encodeURIComponent("안녕하세요,\n\n" + b.name + " 담당자입니다.\n" +
+    "아래 제품 기준 샘플을 받아보고 싶습니다.\n\n제품: " + b.product + "\n제품 페이지: \n목표 시장: DE / EN / ZH 중\n\n감사합니다.");
+  const href = "mailto:" + MAIL + "?subject=" + subj + "&body=" + body;
+  ["navCta","heroCta","sampleCta","finalCta","mailLink"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("href", href);
+  });
+} else {
+  /* default: overview */
+  heroBadge.innerHTML = '<span class="dot"></span><b>5개 K-브랜드</b> · 글로벌 로컬라이징 샘플 <span style="color:#8A8175">· 2026</span>';
+  document.getElementById("sample").hidden = true;
+  document.getElementById("gridSection").hidden = false;
+  document.getElementById("grid").innerHTML = ORDER.map(function (k) {
+    const x = BRANDS[k];
+    return '<a class="card" href="?b=' + x.key + '">' +
+      '<div class="top"><div class="nm">' + x.name + '<small>' + x.latin + '</small></div>' +
+      '<span class="ct">' + x.cat + '</span></div>' +
+      '<p class="pr">' + x.productKo + '</p>' +
+      '<p class="en">' + x.copy[1].en + '</p></a>';
+  }).join("");
+  const subj = encodeURIComponent("K—GLOBAL — 무료 맞춤 샘플 요청");
+  ["navCta","heroCta","finalCta","mailLink"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("href", "mailto:" + MAIL + "?subject=" + subj);
+  });
+}
+
+/* ---------- switcher ---------- */
+document.getElementById("switcher").innerHTML =
+  '<a class="chip' + (b ? "" : " on") + '" href="./">전체 보기</a>' +
+  ORDER.map(function (k) {
+    const x = BRANDS[k];
+    return '<a class="chip' + (key === k ? " on" : "") + '" href="?b=' + k + '">' + x.name + '</a>';
+  }).join("");
+
+/* ---------- GA4 ---------- */
+function track(name, extra) {
+  if (typeof gtag !== "function") return;
+  const payload = Object.assign({ brand: brandKey, page_path: location.pathname + location.search }, extra || {});
+  gtag("event", name, payload);
+}
+track("demo_view", { market: "de", category: b ? b.cat : "overview" });
+
+document.querySelectorAll(".cta").forEach(function (el) {
+  el.addEventListener("click", function () { track("cta_click", { cta: el.dataset.cta || "unknown" }); });
+});
+document.querySelectorAll(".chip").forEach(function (el) {
+  el.addEventListener("click", function () {
+    const k = (el.getAttribute("href") || "").replace("?b=", "");
+    track("brand_switch", { target: BRANDS[k] ? k : "overview" });
+  });
+});
+
+/* video engagement */
+document.addEventListener("DOMContentLoaded", function () {
+  const v = document.getElementById("demoVideo");
+  if (!v) return;
+  let started = false;
+  v.addEventListener("play", function () {
+    if (!started) { started = true; track("video_play", { video: "demo-short-de" }); }
+  });
+  v.addEventListener("ended", function () { track("video_complete", { video: "demo-short-de" }); });
+});
+</script>
+</body>
+</html>

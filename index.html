@@ -209,7 +209,7 @@
     <a class="logo" href="./">K—GLOBAL <span>STUDIO</span></a>
     <nav>
       <a href="#film">샘플 영상</a>
-      <a href="#sample">카피 비교</a>
+      <a href="#sample" id="navSample">카피 비교</a>
       <a href="#process">진행 방식</a>
     </nav>
     <a class="btn sm cta" id="navCta" href="mailto:haewonlim.w@gmail.com" data-cta="nav">무료 맞춤 샘플</a>
@@ -637,6 +637,8 @@ if (b) {
   heroBadge.innerHTML = '<span class="dot"></span><b>5개 K-브랜드</b> · 글로벌 로컬라이징 샘플 <span style="color:#8A8175">· 2026</span>';
   document.getElementById("sample").hidden = true;
   document.getElementById("gridSection").hidden = false;
+  const navSample = document.getElementById("navSample");
+  if (navSample) { navSample.setAttribute("href", "#gridSection"); navSample.textContent = "브랜드별 샘플"; }
   document.getElementById("grid").innerHTML = ORDER.map(function (k) {
     const x = BRANDS[k];
     return '<a class="card" href="?b=' + x.key + '">' +

@@ -2,7 +2,9 @@
 
 K-브랜드 글로벌 로컬라이징 샘플 페이지 (B2B). GitHub Pages로 배포되는 정적 1페이지 데모입니다.
 
-- 라이브: https://leamusicapply-alt.github.io/k-global-demo/
+- 라이브(배포본): https://leamusicapply-alt.github.io/k-global-demo/
+  — 실제 서비스는 `leamusicapply-alt.github.io` 저장소의 `k-global-demo/` 폴더에서 배포됩니다.
+  이 저장소는 같은 파일의 사본입니다(새 저장소로 Pages를 켤 수 없어 서브폴더 배포로 전환).
 - 브랜드별: `?b=anoetic`, `?b=haruhuga`, `?b=ondo`, `?b=orlic`, `?b=danha`
 - 문의 CTA: `mailto:haewonlim.w@gmail.com`
 
